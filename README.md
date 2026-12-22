@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/36727781/README.md)
+[README.md](https://github.com/user-attachments/files/36728253/README.md)
 <h1 align="center">Nexus</h1>
 
 <p align="center">
@@ -7,28 +7,20 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/nxushud/Nexus/releases/download/v1.0/Nexus-Demo-Setup-1.8.0.exe">
-    <img src="https://img.shields.io/badge/DOWNLOAD-Nexus_Demo_v1.0-27272A?style=for-the-badge&labelColor=09090B" alt="Download Nexus Demo v1.0 (Nexus-Demo-Setup-1.8.0.exe)">
+  <a href="https://github.com/NxusHud/Nexus/releases/download/v1.0/Nexus-Demo-Setup-1.8.0.exe">
+    <img src="https://img.shields.io/badge/DOWNLOAD-Nexus_Demo_v1.0-27272A?style=for-the-badge&labelColor=09090B" alt="Download Nexus Demo v1.0 — Nexus-Demo-Setup-1.8.0.exe">
   </a>
   &nbsp;
-  <a href="https://github.com/nxushud/Nexus/releases/tag/v1.0">
-    <img src="https://img.shields.io/badge/CHECKSUM-SHA256SUMS.txt-27272A?style=for-the-badge&labelColor=09090B" alt="SHA256SUMS.txt on the release page">
+  <a href="https://github.com/NxusHud/Nexus/releases/download/v1.0/SHA256SUMS.txt">
+    <img src="https://img.shields.io/badge/CHECKSUM-SHA256SUMS.txt-27272A?style=for-the-badge&labelColor=09090B" alt="Download SHA256SUMS.txt">
   </a>
 </p>
 
 <p align="center">
-  <sub>Direct installer: <a href="https://github.com/nxushud/Nexus/releases/download/v1.0/Nexus-Demo-Setup-1.8.0.exe"><code>Nexus-Demo-Setup-1.8.0.exe</code></a> · <a href="https://github.com/nxushud/Nexus/releases/tag/v1.0">Release page &amp; SHA256SUMS.txt</a></sub>
+  <sub><a href="#install">Install</a> · <a href="#verify-the-download">Verify SHA-256</a> · <a href="https://github.com/NxusHud/Nexus/releases/tag/v1.0">Release notes</a> · <a href="#license">License</a></sub>
 </p>
 
 ---
-
-<p align="center">
-  <img src="assets/nexus-preview.gif" alt="Nexus showcase — HUD, overlays and click sound in action" width="100%">
-</p>
-
-<p align="center">
-  <sub>Nexus in action — main HUD, crosshair editor and overlays.</sub>
-</p>
 
 ## Highlights
 
@@ -38,35 +30,54 @@
 - **Desktop & Visuals** — Display tuning, live wallpapers and client customization.
 - **Spotify & Deals/Games** — Spotify playback control, free games and current deals.
 
-## Screenshots
+## Showcase
 
-<table>
-  <tr>
-    <td width="33%" align="center">
-      <img src="assets/screenshot-main-hud.png" alt="Nexus main HUD" width="100%"><br>
-      <sub><strong>Main HUD</strong> — clean, dark, distraction-free</sub>
-    </td>
-    <td width="33%" align="center">
-      <img src="assets/screenshot-crosshair-editor.png" alt="Nexus Crosshair Editor" width="100%"><br>
-      <sub><strong>Crosshair Editor</strong> — live preview, presets, hotkeys</sub>
-    </td>
-    <td width="33%" align="center">
-      <img src="assets/screenshot-overlays.png" alt="Nexus overlays" width="100%"><br>
-      <sub><strong>Overlays</strong> — in game, always in control</sub>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <code>#09090B</code> · monochrome · minimal · built to stay out of your way
+</p>
 
-## Download
+| Main HUD | Crosshair Editor | Overlays |
+| :---: | :---: | :---: |
+| Clean, dark and distraction-free. | Live preview, presets and hotkeys. | In game, always in control. |
 
-Direct installer for Windows 10/11 (x64):
-[Nexus-Demo-Setup-1.8.0.exe](https://github.com/nxushud/Nexus/releases/download/v1.0/Nexus-Demo-Setup-1.8.0.exe)
+<!--
+  Optional visuals — add them later, only when the files exist:
+  1. Upload assets/nexus-preview.gif (short showcase loop, ~16:9).
+  2. Upload assets/screenshot-main-hud.png, assets/screenshot-crosshair-editor.png and assets/screenshot-overlays.png
+     (recommended 1600x900, #09090B background).
+  3. Replace this comment with the block below.
 
-1. Download the installer.
-2. Verify the SHA-256 checksum (recommended).
+  <p align="center">
+    <img src="assets/nexus-preview.gif" alt="Nexus showcase — HUD, overlays and click sound in action" width="100%">
+  </p>
+
+  <table>
+    <tr>
+      <td width="33%" align="center">
+        <img src="assets/screenshot-main-hud.png" alt="Nexus main HUD" width="100%"><br>
+        <sub><strong>Main HUD</strong> — clean, dark, distraction-free</sub>
+      </td>
+      <td width="33%" align="center">
+        <img src="assets/screenshot-crosshair-editor.png" alt="Nexus Crosshair Editor" width="100%"><br>
+        <sub><strong>Crosshair Editor</strong> — live preview, presets, hotkeys</sub>
+      </td>
+      <td width="33%" align="center">
+        <img src="assets/screenshot-overlays.png" alt="Nexus overlays" width="100%"><br>
+        <sub><strong>Overlays</strong> — in game, always in control</sub>
+      </td>
+    </tr>
+  </table>
+-->
+
+## Install
+
+**Windows 10/11 (x64) · Demo v1.0 · App v1.8.0 · 86 MB**
+
+1. Download **[Nexus-Demo-Setup-1.8.0.exe](https://github.com/NxusHud/Nexus/releases/download/v1.0/Nexus-Demo-Setup-1.8.0.exe)**.
+2. Verify the SHA-256 checksum (recommended — see below).
 3. Run the installer and launch Nexus.
 
-**Checksums:** [SHA256SUMS.txt](https://github.com/nxushud/Nexus/releases/download/v1.0/SHA256SUMS.txt) · **Release page:** [v1.0](https://github.com/nxushud/Nexus/releases/tag/v1.0)
+**Release:** [Nexus Demo v1.0](https://github.com/NxusHud/Nexus/releases/tag/v1.0) · **Checksums:** [SHA256SUMS.txt](https://github.com/NxusHud/Nexus/releases/download/v1.0/SHA256SUMS.txt)
 
 ### Verify the download
 
@@ -77,22 +88,29 @@ Direct installer for Windows 10/11 (x64):
    Get-FileHash .\Nexus-Demo-Setup-1.8.0.exe -Algorithm SHA256
    ```
 
-3. Compare the `Hash` value with the line for `Nexus-Demo-Setup-1.8.0.exe` in [SHA256SUMS.txt](https://github.com/nxushud/Nexus/releases/download/v1.0/SHA256SUMS.txt).
+3. Compare the `Hash` value with [SHA256SUMS.txt](https://github.com/NxusHud/Nexus/releases/download/v1.0/SHA256SUMS.txt) or with the expected value for **v1.0** (the hash is not case-sensitive):
+
+   ```text
+   092897d22acb0af8dfd4be588ce37efb6ebb24d0353f791ce925c72db19c83d6
+   ```
+
 4. If the values do not match, do not run the installer.
 
 ## Windows SmartScreen
 
-Nexus is not code-signed yet. On first launch, Windows SmartScreen may show a warning for this reason. To continue, click **More info → Run anyway**.
+Nexus is not code-signed yet. On first launch, Windows SmartScreen may show a warning for this reason. To continue:
 
-On German Windows: **Weitere Informationen → Trotzdem ausführen**.
+- **English Windows:** More info → Run anyway
+- **German Windows:** Weitere Informationen → Trotzdem ausführen
 
-You can check the installer before running it: compare its SHA-256 hash with [SHA256SUMS.txt](https://github.com/nxushud/Nexus/releases/download/v1.0/SHA256SUMS.txt).
+If you want to be sure, verify the installer's SHA-256 checksum first (see [Verify the download](#verify-the-download)).
 
 ## License
 
-> **Closed source · Personal, non-commercial use only · All rights reserved**  
-> Nexus is free for personal, non-commercial use. Redistribution, re-uploading, mirroring and reverse engineering are not allowed without written permission.  
-> Read the full [LICENSE](LICENSE).
+> **Free for personal, non-commercial use · Closed source · All rights reserved**
+>
+> No redistribution, re-uploading, mirroring or reverse engineering without written permission.
+> Full terms: [LICENSE](LICENSE).
 
 ---
 
