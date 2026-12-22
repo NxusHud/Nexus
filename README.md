@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/36728253/README.md)
+[README.md](https://github.com/user-attachments/files/36729000/README.md)
 <h1 align="center">Nexus</h1>
 
 <p align="center">
@@ -33,41 +33,25 @@
 ## Showcase
 
 <p align="center">
-  <code>#09090B</code> · monochrome · minimal · built to stay out of your way
+  <img src="assets/screenshot-crosshair-editor.png" alt="Nexus Crosshair Creator with live preview, library and properties panel" width="100%">
 </p>
 
-| Main HUD | Crosshair Editor | Overlays |
-| :---: | :---: | :---: |
-| Clean, dark and distraction-free. | Live preview, presets and hotkeys. | In game, always in control. |
+<p align="center">
+  <sub><strong>Crosshair Creator</strong> — live preview, 8 built-in presets, pixel editor and global hotkeys.</sub>
+</p>
 
-<!--
-  Optional visuals — add them later, only when the files exist:
-  1. Upload assets/nexus-preview.gif (short showcase loop, ~16:9).
-  2. Upload assets/screenshot-main-hud.png, assets/screenshot-crosshair-editor.png and assets/screenshot-overlays.png
-     (recommended 1600x900, #09090B background).
-  3. Replace this comment with the block below.
-
-  <p align="center">
-    <img src="assets/nexus-preview.gif" alt="Nexus showcase — HUD, overlays and click sound in action" width="100%">
-  </p>
-
-  <table>
-    <tr>
-      <td width="33%" align="center">
-        <img src="assets/screenshot-main-hud.png" alt="Nexus main HUD" width="100%"><br>
-        <sub><strong>Main HUD</strong> — clean, dark, distraction-free</sub>
-      </td>
-      <td width="33%" align="center">
-        <img src="assets/screenshot-crosshair-editor.png" alt="Nexus Crosshair Editor" width="100%"><br>
-        <sub><strong>Crosshair Editor</strong> — live preview, presets, hotkeys</sub>
-      </td>
-      <td width="33%" align="center">
-        <img src="assets/screenshot-overlays.png" alt="Nexus overlays" width="100%"><br>
-        <sub><strong>Overlays</strong> — in game, always in control</sub>
-      </td>
-    </tr>
-  </table>
--->
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/screenshot-click-sound.png" alt="Nexus Click Sound with weapon profiles, LMB/RMB controls and Hold-to-Repeat" width="100%"><br>
+      <sub><strong>Click Sound</strong> — Pew, Click and Peaceful sounds, weapon profiles and Hold-to-Repeat.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/screenshot-deals.png" alt="Nexus Free Games & Deals with live giveaways and discounts" width="100%"><br>
+      <sub><strong>Free Games &amp; Deals</strong> — live giveaways and current deals from Steam, Epic Games, GOG and more.</sub>
+    </td>
+  </tr>
+</table>
 
 ## Install
 
