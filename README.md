@@ -1,23 +1,22 @@
-[README.md](https://github.com/user-attachments/files/36729000/README.md)
 <h1 align="center">Nexus</h1>
 
 <p align="center">
   <strong>Minimal, monochrome Windows HUD &amp; gaming utility by nxushud.</strong><br>
-  <code>#09090B</code> · Windows 10/11 (x64) · Demo v1.0 · App v1.8.0 · Closed-source
+  <code>#09090B</code> · Windows 10/11 (x64) · Demo v1.9.6 · App v1.9.6 · Closed-source
 </p>
 
 <p align="center">
-  <a href="https://github.com/NxusHud/Nexus/releases/download/v1.0/Nexus-Demo-Setup-1.8.0.exe">
-    <img src="https://img.shields.io/badge/DOWNLOAD-Nexus_Demo_v1.0-27272A?style=for-the-badge&labelColor=09090B" alt="Download Nexus Demo v1.0 — Nexus-Demo-Setup-1.8.0.exe">
+  <a href="https://github.com/NxusHud/Nexus/releases/download/v1.9.6/Nexus-Demo-Setup-1.9.6.exe">
+    <img src="https://img.shields.io/badge/DOWNLOAD-Nexus_Demo_v1.9.6-27272A?style=for-the-badge&labelColor=09090B" alt="Download Nexus Demo v1.9.6 — Nexus-Demo-Setup-1.9.6.exe">
   </a>
   &nbsp;
-  <a href="https://github.com/NxusHud/Nexus/releases/download/v1.0/SHA256SUMS.txt">
+  <a href="https://github.com/NxusHud/Nexus/releases/download/v1.9.6/SHA256SUMS.txt">
     <img src="https://img.shields.io/badge/CHECKSUM-SHA256SUMS.txt-27272A?style=for-the-badge&labelColor=09090B" alt="Download SHA256SUMS.txt">
   </a>
 </p>
 
 <p align="center">
-  <sub><a href="#install">Install</a> · <a href="#verify-the-download">Verify SHA-256</a> · <a href="https://github.com/NxusHud/Nexus/releases/tag/v1.0">Release notes</a> · <a href="#license">License</a></sub>
+  <sub><a href="#install">Install</a> · <a href="#verify-the-download">Verify SHA-256</a> · <a href="https://github.com/NxusHud/Nexus/releases/tag/v1.9.6">Release notes</a> · <a href="#license">License</a></sub>
 </p>
 
 ---
@@ -33,7 +32,7 @@
 ## Showcase
 
 <p align="center">
-  <img src="assets/screenshot-crosshair-editor.png" alt="Nexus Crosshair Creator with live preview, library and properties panel" width="100%">
+  <img src="https://raw.githubusercontent.com/NxusHud/Nexus/main/assets/screenshot-crosshair-editor.png" alt="Nexus Crosshair Creator with live preview, library and properties panel" width="100%">
 </p>
 
 <p align="center">
@@ -43,11 +42,11 @@
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="assets/screenshot-click-sound.png" alt="Nexus Click Sound with weapon profiles, LMB/RMB controls and Hold-to-Repeat" width="100%"><br>
+      <img src="https://raw.githubusercontent.com/NxusHud/Nexus/main/assets/screenshot-click-sound.png" alt="Nexus Click Sound with weapon profiles, LMB/RMB controls and Hold-to-Repeat" width="100%"><br>
       <sub><strong>Click Sound</strong> — Pew, Click and Peaceful sounds, weapon profiles and Hold-to-Repeat.</sub>
     </td>
     <td width="50%" align="center">
-      <img src="assets/screenshot-deals.png" alt="Nexus Free Games & Deals with live giveaways and discounts" width="100%"><br>
+      <img src="https://raw.githubusercontent.com/NxusHud/Nexus/main/assets/screenshot-deals.png" alt="Nexus Free Games & Deals with live giveaways and discounts" width="100%"><br>
       <sub><strong>Free Games &amp; Deals</strong> — live giveaways and current deals from Steam, Epic Games, GOG and more.</sub>
     </td>
   </tr>
@@ -55,13 +54,13 @@
 
 ## Install
 
-**Windows 10/11 (x64) · Demo v1.0 · App v1.8.0 · 86 MB**
+**Windows 10/11 (x64) · Demo v1.9.6 · App v1.9.6 · 86 MB**
 
-1. Download **[Nexus-Demo-Setup-1.8.0.exe](https://github.com/NxusHud/Nexus/releases/download/v1.0/Nexus-Demo-Setup-1.8.0.exe)**.
+1. Download **[Nexus-Demo-Setup-1.9.6.exe](https://github.com/NxusHud/Nexus/releases/download/v1.9.6/Nexus-Demo-Setup-1.9.6.exe)**.
 2. Verify the SHA-256 checksum (recommended — see below).
 3. Run the installer and launch Nexus.
 
-**Release:** [Nexus Demo v1.0](https://github.com/NxusHud/Nexus/releases/tag/v1.0) · **Checksums:** [SHA256SUMS.txt](https://github.com/NxusHud/Nexus/releases/download/v1.0/SHA256SUMS.txt)
+**Release:** [Nexus Demo v1.9.6](https://github.com/NxusHud/Nexus/releases/tag/v1.9.6) · **Checksums:** [SHA256SUMS.txt](https://github.com/NxusHud/Nexus/releases/download/v1.9.6/SHA256SUMS.txt)
 
 ### Verify the download
 
@@ -69,13 +68,13 @@
 2. Run:
 
    ```powershell
-   Get-FileHash .\Nexus-Demo-Setup-1.8.0.exe -Algorithm SHA256
+   Get-FileHash .\Nexus-Demo-Setup-1.9.6.exe -Algorithm SHA256
    ```
 
-3. Compare the `Hash` value with [SHA256SUMS.txt](https://github.com/NxusHud/Nexus/releases/download/v1.0/SHA256SUMS.txt) or with the expected value for **v1.0** (the hash is not case-sensitive):
+3. Compare the `Hash` value with [SHA256SUMS.txt](https://github.com/NxusHud/Nexus/releases/download/v1.9.6/SHA256SUMS.txt) or with the expected value for **v1.9.6** (the hash is not case-sensitive):
 
    ```text
-   092897d22acb0af8dfd4be588ce37efb6ebb24d0353f791ce925c72db19c83d6
+   c3a5e5cf985c61447d755cb0c53bf96fe76668e4f5283131f7dda66d503f5510
    ```
 
 4. If the values do not match, do not run the installer.
