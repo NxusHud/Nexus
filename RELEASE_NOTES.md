@@ -10,6 +10,8 @@ Minimal, monochrome Windows HUD and gaming utility by nxushud. The public Demo b
 
 ## What's new in 1.9.7
 
+- **Newest changes on top** — In the "What's new" window, the newest items now sit at the top of each section; versions stay sorted with the newest first.
+- **Automatic GitHub updates** — Publishing the Demo now updates the GitHub release (name, notes, installer, blockmap, `latest.yml`, `SHA256SUMS.txt`), `README.md` and `RELEASE_NOTES.md` in the repo, and the profile badges in `NxusHud/NxusHud` by itself.
 - **Richer crosshair animations (Publish/Admin; locked in the Demo)** — New animation editor next to the crosshair parts: trigger (hotkey, always, on fire), mode (once, hold), end (reset, stay), loop, direction and steps with delay, duration, curve and X/Y/size/rotation/opacity. Pulse, spin, recoil and color change run the same in preview and overlay.
 - **Recoil fixed** — Recoil reacts reliably to left click, hotkey Alt+B and "Test recoil", with strength, speed and Smooth/Snappy working live.
 - **Cleaner "What's new" window** — Each version appears only once; no duplicate version entries.
