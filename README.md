@@ -65,20 +65,17 @@
 
 ### Verify the download
 
-1. Open **PowerShell** in the folder that contains the installer.
-2. Run:
-
-   ```powershell
-   Get-FileHash .\Nexus-Demo-Setup-1.9.7.exe -Algorithm SHA256
-   ```
-
-3. Compare the `Hash` value with [SHA256SUMS.txt](https://github.com/NxusHud/Nexus/releases/download/v1.9.7/SHA256SUMS.txt) or with the expected value for **v1.9.7** (the hash is not case-sensitive):
+1. Open **PowerShell** (press `Win + X` and choose **Terminal** or **Windows PowerShell**).
+2. Type `Get-FileHash` and press **Enter**. SHA-256 is the default, so you do not need any extra options.
+3. At `Path[0]:`, drag the downloaded installer (`Nexus-Demo-Setup-1.9.7.exe`) from your Downloads folder into the PowerShell window. You can also paste its full path, for example `C:\Users\<you>\Downloads\Nexus-Demo-Setup-1.9.7.exe`. Then press **Enter**.
+4. At `Path[1]:`, press **Enter** again to finish the input.
+5. PowerShell now shows the `Hash` value. Compare it with [SHA256SUMS.txt](https://github.com/NxusHud/Nexus/releases/download/v1.9.7/SHA256SUMS.txt) or with the expected value for **v1.9.7** (the hash is not case-sensitive):
 
    ```text
    673cc50f7ecfd8b2acbe76b59a89aa1cde52e9bcf1ffb885760e7223467c867c
    ```
 
-4. If the values do not match, do not run the installer.
+6. If the values do not match, do not run the installer.
 
 ## Windows SmartScreen
 
