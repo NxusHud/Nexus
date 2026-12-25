@@ -75,7 +75,7 @@
 3. Compare the `Hash` value with [SHA256SUMS.txt](https://github.com/NxusHud/Nexus/releases/download/v1.9.7/SHA256SUMS.txt) or with the expected value for **v1.9.7** (the hash is not case-sensitive):
 
    ```text
-   ee8a0eaddcf8678860a2f2788701c336f301b8c794ce0093598a4d31e7ff0494
+   673cc50f7ecfd8b2acbe76b59a89aa1cde52e9bcf1ffb885760e7223467c867c
    ```
 
 4. If the values do not match, do not run the installer.
