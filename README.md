@@ -2,21 +2,21 @@
 
 <p align="center">
   <strong>Minimal, monochrome Windows HUD &amp; gaming utility by nxushud.</strong><br>
-  <code>#09090B</code> · Windows 10/11 (x64) · Demo v1.9.6 · App v1.9.6 · Closed-source
+  <code>#09090B</code> · Windows 10/11 (x64) · Demo v1.9.7 · App v1.9.7 · Closed-source
 </p>
 
 <p align="center">
-  <a href="https://github.com/NxusHud/Nexus/releases/download/v1.9.6/Nexus-Demo-Setup-1.9.6.exe">
-    <img src="https://img.shields.io/badge/DOWNLOAD-Nexus_Demo_v1.9.6-27272A?style=for-the-badge&labelColor=09090B" alt="Download Nexus Demo v1.9.6 — Nexus-Demo-Setup-1.9.6.exe">
+  <a href="https://github.com/NxusHud/Nexus/releases/download/v1.9.7/Nexus-Demo-Setup-1.9.7.exe">
+    <img src="https://img.shields.io/badge/DOWNLOAD-Nexus_Demo_v1.9.7-27272A?style=for-the-badge&labelColor=09090B" alt="Download Nexus Demo v1.9.7 — Nexus-Demo-Setup-1.9.7.exe">
   </a>
   &nbsp;
-  <a href="https://github.com/NxusHud/Nexus/releases/download/v1.9.6/SHA256SUMS.txt">
+  <a href="https://github.com/NxusHud/Nexus/releases/download/v1.9.7/SHA256SUMS.txt">
     <img src="https://img.shields.io/badge/CHECKSUM-SHA256SUMS.txt-27272A?style=for-the-badge&labelColor=09090B" alt="Download SHA256SUMS.txt">
   </a>
 </p>
 
 <p align="center">
-  <sub><a href="#install">Install</a> · <a href="#verify-the-download">Verify SHA-256</a> · <a href="https://github.com/NxusHud/Nexus/releases/tag/v1.9.6">Release notes</a> · <a href="#license">License</a></sub>
+  <sub><a href="#install">Install</a> · <a href="#verify-the-download">Verify SHA-256</a> · <a href="https://github.com/NxusHud/Nexus/releases/tag/v1.9.7">Release notes</a> · <a href="#license">License</a></sub>
 </p>
 
 ---
@@ -24,10 +24,11 @@
 ## Highlights
 
 - **#09090B monochrome UI** — Clean, dark and distraction-free.
-- **Click Sound + Hold-to-Repeat** — Pew, Click and Peaceful sounds for LMB/RMB. Tune speed, pitch and volume, save weapon presets, and hold to repeat.
-- **Overlays** — Crosshair overlay with a live editor, presets and global hotkeys.
+- **Click Sound + Hold-to-Repeat** — Pew, Click, Peaceful, Balloon, Good, Pew-Pew and Zombie sounds for LMB/RMB. Tune speed, pitch and volume, save weapon presets, and hold to repeat.
+- **Overlays** — Crosshair overlay with a live editor, 8 presets, pixel editor and global hotkeys. Animations are available in Publish; the Demo keeps them locked.
 - **Desktop & Visuals** — Display tuning, live wallpapers and client customization.
-- **Spotify & Deals/Games** — Spotify playback control, free games and current deals.
+- **Spotify** — Spotify playback control with an optional sidebar mini player.
+- **Free Games & Deals** — Visible in the Demo, but locked in the Demo preview.
 
 ## Showcase
 
@@ -47,20 +48,20 @@
     </td>
     <td width="50%" align="center">
       <img src="https://raw.githubusercontent.com/NxusHud/Nexus/main/assets/screenshot-deals.png" alt="Nexus Free Games & Deals with live giveaways and discounts" width="100%"><br>
-      <sub><strong>Free Games &amp; Deals</strong> — live giveaways and current deals from Steam, Epic Games, GOG and more.</sub>
+      <sub><strong>Free Games &amp; Deals</strong> — live giveaways and current deals from Steam, Epic Games, GOG and more (locked in the Demo preview).</sub>
     </td>
   </tr>
 </table>
 
 ## Install
 
-**Windows 10/11 (x64) · Demo v1.9.6 · App v1.9.6 · 86 MB**
+**Windows 10/11 (x64) · Demo v1.9.7 · App v1.9.7 · 86 MB**
 
-1. Download **[Nexus-Demo-Setup-1.9.6.exe](https://github.com/NxusHud/Nexus/releases/download/v1.9.6/Nexus-Demo-Setup-1.9.6.exe)**.
+1. Download **[Nexus-Demo-Setup-1.9.7.exe](https://github.com/NxusHud/Nexus/releases/download/v1.9.7/Nexus-Demo-Setup-1.9.7.exe)**.
 2. Verify the SHA-256 checksum (recommended — see below).
 3. Run the installer and launch Nexus.
 
-**Release:** [Nexus Demo v1.9.6](https://github.com/NxusHud/Nexus/releases/tag/v1.9.6) · **Checksums:** [SHA256SUMS.txt](https://github.com/NxusHud/Nexus/releases/download/v1.9.6/SHA256SUMS.txt)
+**Release:** [Nexus Demo v1.9.7](https://github.com/NxusHud/Nexus/releases/tag/v1.9.7) · **Checksums:** [SHA256SUMS.txt](https://github.com/NxusHud/Nexus/releases/download/v1.9.7/SHA256SUMS.txt)
 
 ### Verify the download
 
@@ -68,13 +69,13 @@
 2. Run:
 
    ```powershell
-   Get-FileHash .\Nexus-Demo-Setup-1.9.6.exe -Algorithm SHA256
+   Get-FileHash .\Nexus-Demo-Setup-1.9.7.exe -Algorithm SHA256
    ```
 
-3. Compare the `Hash` value with [SHA256SUMS.txt](https://github.com/NxusHud/Nexus/releases/download/v1.9.6/SHA256SUMS.txt) or with the expected value for **v1.9.6** (the hash is not case-sensitive):
+3. Compare the `Hash` value with [SHA256SUMS.txt](https://github.com/NxusHud/Nexus/releases/download/v1.9.7/SHA256SUMS.txt) or with the expected value for **v1.9.7** (the hash is not case-sensitive):
 
    ```text
-   c3a5e5cf985c61447d755cb0c53bf96fe76668e4f5283131f7dda66d503f5510
+   909dbd9e1a223d4e1b90fc65547abd1081d5021d78ad65a52286f1513f29ee77
    ```
 
 4. If the values do not match, do not run the installer.
