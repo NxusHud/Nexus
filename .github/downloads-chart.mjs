@@ -57,11 +57,12 @@ export function buildDownloadPoints(releases) {
     const installers = assets.filter((asset) => typeof asset?.name === 'string' && asset.name.endsWith('.exe'));
     if (installers.length === 0) continue;
     const downloads = installers.reduce((sum, asset) => sum + (Number(asset.download_count) || 0), 0);
+    const size = installers.reduce((sum, asset) => sum + (Number(asset.size) || 0), 0);
     const versionMatch = installers.map((asset) => asset.name.match(/Nexus-Demo-Setup-(\d+\.\d+\.\d+)\.exe$/)).find(Boolean);
     const tag = typeof release.tag_name === 'string' ? release.tag_name : '';
     const version = versionMatch ? versionMatch[1] : tag.replace(/^v/i, '') || 'unknown';
     const date = typeof release.published_at === 'string' && release.published_at ? release.published_at : release.created_at || '';
-    points.push({ version, tag, date, downloads });
+    points.push({ version, tag, date, downloads, size });
   }
   points.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
   return points;
@@ -152,9 +153,8 @@ function monotonePath(points) {
 export function renderDownloadsChart(points, options = {}) {
   const updated = options.updated ?? new Date();
   const W = 800;
-  const H = 340;
+  const H = 404;
   const total = points.reduce((sum, point) => sum + point.downloads, 0);
-  const latest = points.length > 0 ? points[points.length - 1] : null;
   const maxDownloads = points.reduce((max, point) => Math.max(max, point.downloads), 0);
   const { step, top } = niceScale(maxDownloads);
 
@@ -200,6 +200,22 @@ export function renderDownloadsChart(points, options = {}) {
     return `<g>${label}${dot}${xLabel}</g>`;
   });
 
+  const latestPoint = plotted.length > 0 ? plotted[plotted.length - 1] : null;
+  const sizeLabel = latestPoint && latestPoint.size > 0 ? `${Math.round(latestPoint.size / (1024 * 1024))} MB` : '—';
+  const stats = [
+    { label: 'LATEST RELEASE', value: latestPoint ? `v${latestPoint.version}` : '—' },
+    { label: 'RELEASED', value: latestPoint ? formatDate(latestPoint.date) : '—' },
+    { label: 'INSTALLER SIZE', value: sizeLabel },
+    { label: 'RELEASES', value: formatNumber(points.length) }
+  ];
+  const statsRow = stats
+    .map((stat, index) => {
+      const x = 40 + index * 180;
+      return `<text x="${x}" y="350" class="stat-label">${escapeXml(stat.label)}</text>` +
+        `<text x="${x}" y="374" class="stat-value">${escapeXml(stat.value)}</text>`;
+    })
+    .join('\n  ');
+
   const updatedLabel = formatDate(updated.toISOString());
   const aria = `Nexus demo downloads: ${formatNumber(total)} all-time installer downloads across ${points.length} release${points.length === 1 ? '' : 's'}.`;
 
@@ -226,6 +242,8 @@ export function renderDownloadsChart(points, options = {}) {
       .value-latest { font-size: 14px; font-weight: 700; }
       .tag { font-size: 12.5px; font-weight: 600; fill: #E4E4E7; }
       .date { font-size: 10.5px; fill: #71717A; }
+      .stat-label { font-size: 10px; font-weight: 600; letter-spacing: 1.2px; fill: #71717A; }
+      .stat-value { font-size: 15px; font-weight: 600; fill: #E4E4E7; }
       .footer { font-size: 10.5px; fill: #52525B; }
     </style>
   </defs>
@@ -240,8 +258,10 @@ export function renderDownloadsChart(points, options = {}) {
   ${areaPath ? `<path d="${areaPath}" fill="url(#area)"/>` : ''}
   ${plotted.length > 0 ? `<path d="${linePath}" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>` : ''}
   ${dots.join('\n  ')}
-  <text x="40" y="326" class="footer">github.com/NxusHud/Nexus</text>
-  <text x="760" y="326" text-anchor="end" class="footer">Updated ${escapeXml(updatedLabel)}${latest ? '' : ''}</text>
+  <line x1="40" y1="326" x2="760" y2="326" stroke="#1F1F24" stroke-width="1"/>
+  ${statsRow}
+  <text x="40" y="396" class="footer">github.com/NxusHud/Nexus</text>
+  <text x="760" y="396" text-anchor="end" class="footer">Updated ${escapeXml(updatedLabel)}</text>
 </svg>
 `;
 }
