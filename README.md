@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:09090B,100:27272A&height=120&section=header" width="100%" alt="Nexus header banner" />
+</p>
+
 <h1 align="center">Nexus</h1>
 
 <p align="center">
@@ -16,32 +20,27 @@
 </p>
 
 <p align="center">
+  <sub>Released Dec 28, 2026 · 86 MB · Windows 10/11 (x64) · SHA-256 listed</sub>
+</p>
+
+<p align="center">
   <img src="https://raw.githubusercontent.com/NxusHud/Nexus/main/assets/downloads-chart.svg" alt="Nexus demo downloads chart" width="760">
 </p>
 
 <p align="center">
-  <sub><a href="#install">Install</a> · <a href="#update">Update</a> · <a href="#verify-the-download">Verify SHA-256</a> · <a href="https://github.com/NxusHud/Nexus/releases/tag/v1.9.8">Release notes</a> · <a href="#license">License</a></sub>
+  <sub><a href="#whats-new-in-v198">What's new</a> · <a href="#showcase">Showcase</a> · <a href="#install">Install</a> · <a href="#update">Update</a> · <a href="#verify-the-download">Verify SHA-256</a> · <a href="#faq">FAQ</a> · <a href="https://github.com/NxusHud/Nexus/releases/tag/v1.9.8">Release notes</a> · <a href="https://www.tiktok.com/@nxushud">TikTok</a> · <a href="#license">License</a></sub>
 </p>
 
 ---
 
-## Highlights
+## What's new in v1.9.8
 
-- **#09090B monochrome UI** — Clean, dark and distraction-free.
-- **Click Sound + Hold-to-Repeat** — Pew, Click, Peaceful, Balloon, Good, Pew-Pew and Zombie sounds for LMB/RMB. Tune speed, pitch and volume, save weapon presets, and hold to repeat.
-- **Overlays** — Crosshair overlay with a live editor, 8 presets, pixel editor and global hotkeys. Animations are available in Publish; the Demo keeps them locked.
-- **Desktop & Visuals** — Display tuning, live wallpapers and client customization (the client and music customizers are locked in the Demo).
-- **Free Games & Deals** — Visible in the Demo, but locked in the Demo preview.
+- **Automatic backup restore** — After a backup import, Nexus keeps the previous database as a `.bak` file. You can restore it in Settings, in full or with selected areas.
+- **Clear Game Mode delete warnings** — Deleting a crosshair or visual profile now lists the Game Mode profiles that use it and removes the dead selection.
+- **More wallpaper options** — Live wallpapers can run on all monitors or show a separate wallpaper on each screen.
+- **Backup upgrades** — The backup limit is now 512 MB, with skipped and missing files listed clearly.
 
-## Demo limits
-
-- **Free Games & Deals:** locked in the Demo (only the lock panel shows).
-- **Crosshair animations:** locked in the Demo.
-- **Custom crosshair presets:** only one custom preset can be saved in the Demo; the 8 built-in presets still work.
-- **Own click-sound files (.wav/.mp3):** locked in the Demo; all built-in sounds work.
-- **Client-Customizer and Music-Customizer:** locked in the Demo (music background and Nexus logo). YouTube Music and the mini-player still work.
-
-Spotify is not a Demo lock. It is removed from the UI in all builds (Demo, Publish and Admin) right now. The code stays in the project.
+[Full release notes →](https://github.com/NxusHud/Nexus/releases/tag/v1.9.8)
 
 ## Showcase
 
@@ -57,14 +56,39 @@ Spotify is not a Demo lock. It is removed from the UI in all builds (Demo, Publi
   <tr>
     <td width="50%" align="center">
       <img src="https://raw.githubusercontent.com/NxusHud/Nexus/main/assets/screenshot-click-sound.png" alt="Nexus Click Sound with weapon profiles, LMB/RMB controls and Hold-to-Repeat" width="100%"><br>
-      <sub><strong>Click Sound</strong> — Pew, Click and Peaceful sounds, weapon profiles and Hold-to-Repeat.</sub>
+      <sub><strong>Click Sound</strong> — Pew, Click, Peaceful, Balloon, Good, Pew-Pew and Zombie sounds, weapon profiles and Hold-to-Repeat.</sub>
     </td>
     <td width="50%" align="center">
       <img src="https://raw.githubusercontent.com/NxusHud/Nexus/main/assets/screenshot-deals.png" alt="Nexus Free Games & Deals with live giveaways and discounts" width="100%"><br>
-      <sub><strong>Free Games &amp; Deals</strong> — live giveaways and current deals from Steam, Epic Games, GOG and more (locked in the Demo preview).</sub>
+      <sub><strong>Free Games &amp; Deals</strong> — live giveaways and current deals from Steam, Epic Games, GOG and more (shown in Publish; locked in the Demo preview).</sub>
     </td>
   </tr>
 </table>
+
+## Highlights
+
+- **#09090B monochrome UI** — Clean, dark and distraction-free.
+- **Click Sound + Hold-to-Repeat** — Pew, Click, Peaceful, Balloon, Good, Pew-Pew and Zombie sounds for LMB/RMB. Tune speed, pitch and volume, save weapon presets, and hold to repeat.
+- **Overlays** — Crosshair overlay with a live editor, 8 presets, pixel editor and global hotkeys. Animations are available in Publish; the Demo keeps them locked.
+- **Desktop & Visuals** — Display tuning, live wallpapers and client customization (the client and music customizers are locked in the Demo).
+- **Free Games & Deals** — Visible in the Demo, but locked in the Demo preview.
+
+## Demo vs Publish
+
+| Feature | Demo | Publish |
+| --- | --- | --- |
+| Crosshair editor, overlay, 8 built-in presets | Included | Included |
+| Crosshair animations | Locked | Included |
+| Custom crosshair presets | 1 custom preset | Multiple custom presets |
+| Click Sound with built-in sounds and Hold-to-Repeat | Included | Included |
+| Own click-sound files (.wav / .mp3) | Locked | Included |
+| Free Games & Deals | Locked | Included |
+| Client-Customizer (background, colors, opacity) | Locked | Included |
+| Music-Customizer (music background, Nexus logo) | Locked | Included |
+| YouTube Music and the mini-player | Included | Included |
+| Display visuals, live wallpapers, Game Mode | Included | Included |
+
+Spotify is not a Demo lock. It is removed from the UI in all builds (Demo, Publish and Admin) right now. The code stays in the project.
 
 ## Install
 
@@ -106,6 +130,18 @@ Nexus is not code-signed yet. On first launch, Windows SmartScreen may show a wa
 - **German Windows:** Weitere Informationen → Trotzdem ausführen
 
 If you want to be sure, verify the installer's SHA-256 checksum first (see [Verify the download](#verify-the-download)).
+
+## FAQ
+
+**Is Nexus free?** The Demo is free for personal, non-commercial use. Publish is the full version with all Demo locks removed. See the [License](#license).
+
+**Does Nexus touch my game or anti-cheat?** No hooks and no injection. The crosshair is a transparent overlay above your windows and ignores mouse clicks. Display tuning uses the Windows Magnification API, with a gamma fallback. Click Sound only listens to your mouse buttons.
+
+**Does Nexus update itself?** Yes. Nexus downloads new versions in the background and shows a **Restart now** button. If that does not work, run the new installer over your current install — your settings, crosshairs and profiles stay.
+
+**Windows shows a warning. Is it safe?** Nexus is not code-signed yet, so SmartScreen may warn on first launch. Compare the SHA-256 checksum with the value on this page (see [Verify the download](#verify-the-download)) to be sure you run the official installer.
+
+**What is the difference between v1.9.8 and 1.9.8?** v1.9.8 is the GitHub release tag. 1.9.8 is the app version shown in the installer and in the app.
 
 ## License
 
