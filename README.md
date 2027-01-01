@@ -59,8 +59,8 @@
       <sub><strong>Click Sound</strong> — Pew, Click, Peaceful, Balloon, Good, Pew-Pew and Zombie sounds, weapon profiles and Hold-to-Repeat.</sub>
     </td>
     <td width="50%" align="center">
-      <img src="https://raw.githubusercontent.com/NxusHud/Nexus/main/assets/screenshot-deals.png" alt="Nexus Free Games & Deals with live giveaways and discounts" width="100%"><br>
-      <sub><strong>Free Games &amp; Deals</strong> — live giveaways and current deals from Steam, Epic Games, GOG and more (shown in Publish; locked in the Demo preview).</sub>
+      <img src="https://raw.githubusercontent.com/NxusHud/Nexus/main/assets/screenshot-deals.png" alt="Nexus Free Games & Deals locked module in the Demo" width="100%"><br>
+      <sub><strong>Free Games &amp; Deals</strong> — live giveaways and current deals from Steam, Epic Games, GOG and more (this is the locked Demo module; offers load in Publish).</sub>
     </td>
   </tr>
 </table>
