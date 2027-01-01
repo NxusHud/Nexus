@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/github/downloads/NxusHud/Nexus/latest/Nexus-Demo-Setup-1.9.8.exe?displayAssetName=false&style=flat-square&label=demo%20downloads&labelColor=09090B&color=27272A" alt="Nexus Demo downloads" height="40">
+  <img src="https://img.shields.io/github/downloads/NxusHud/Nexus/latest/Nexus-Demo-Setup-1.9.8.exe?displayAssetName=false&style=flat-square&label=demo%20downloads&labelColor=09090B&color=27272A" alt="Nexus Demo downloads" width="252">
 </p>
 
 <p align="center">
