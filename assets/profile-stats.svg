@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="240" viewBox="0 0 800 240" role="img" aria-label="NxusHud GitHub stats: 2 public repos, 1 stars, 48 Nexus demo downloads, 4 releases.">
+  <defs>
+    <radialGradient id="profile-glow" cx="0.5" cy="0" r="0.9">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .kicker { font-size: 11px; font-weight: 600; letter-spacing: 2.4px; fill: #71717A; }
+      .title { font-size: 25px; font-weight: 700; letter-spacing: -0.2px; fill: #FAFAFA; }
+      .subtitle { font-size: 12px; fill: #A1A1AA; }
+      .stat-label { font-size: 10px; font-weight: 600; letter-spacing: 1.2px; fill: #71717A; }
+      .stat-value { font-size: 30px; font-weight: 700; letter-spacing: -0.5px; fill: #FAFAFA; }
+      .footer { font-size: 10.5px; fill: #52525B; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="799" height="239" rx="16" fill="#09090B" stroke="#27272A"/>
+  <rect x="1" y="1" width="798" height="110" rx="15" fill="url(#profile-glow)"/>
+  <text x="40" y="42" class="kicker">NXUSHUD</text>
+  <text x="40" y="76" class="title">GitHub Stats</text>
+  <text x="40" y="98" class="subtitle">Windows tooling · closed-source releases</text>
+  <line x1="40" y1="118" x2="760" y2="118" stroke="#1F1F24" stroke-width="1"/>
+  <text x="40" y="156" class="stat-label">PUBLIC REPOS</text><text x="40" y="192" class="stat-value">2</text>
+  <line x1="200" y1="138" x2="200" y2="200" stroke="#1F1F24" stroke-width="1"/><text x="220" y="156" class="stat-label">TOTAL STARS</text><text x="220" y="192" class="stat-value">1</text>
+  <line x1="380" y1="138" x2="380" y2="200" stroke="#1F1F24" stroke-width="1"/><text x="400" y="156" class="stat-label">DEMO DOWNLOADS</text><text x="400" y="192" class="stat-value">48</text>
+  <line x1="560" y1="138" x2="560" y2="200" stroke="#1F1F24" stroke-width="1"/><text x="580" y="156" class="stat-label">RELEASES</text><text x="580" y="192" class="stat-value">4</text>
+  <text x="40" y="224" class="footer">github.com/NxusHud</text>
+  <text x="760" y="224" text-anchor="end" class="footer">Updated Jan 1, 2027</text>
+</svg>
