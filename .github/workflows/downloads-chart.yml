@@ -12,7 +12,7 @@ jobs:
   chart:
     runs-on: ubuntu-latest
     steps:
-      - name: Update chart via GitHub API
+      - name: Update chart and profile stats via GitHub API
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -22,13 +22,27 @@ jobs:
           meta=$(curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "${api}/assets/downloads-chart.svg?ref=main")
           sha=$(printf '%s' "$meta" | jq -r .sha)
           printf '%s' "$meta" | jq -r .content | base64 -d > current-chart.svg
+          meta2=$(curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "${api}/assets/profile-stats.svg?ref=main")
+          sha2=$(printf '%s' "$meta2" | jq -r .sha)
+          printf '%s' "$meta2" | jq -r .content | base64 -d > current-profile-stats.svg
           before=$(sha256sum current-chart.svg | cut -d' ' -f1)
-          node downloads-chart.mjs current-chart.svg
+          before2=$(sha256sum current-profile-stats.svg | cut -d' ' -f1)
+          node downloads-chart.mjs current-chart.svg current-profile-stats.svg
           after=$(sha256sum current-chart.svg | cut -d' ' -f1)
-          if [ "$before" = "$after" ]; then
-            echo "Download numbers unchanged. Nothing to commit."
-            exit 0
+          after2=$(sha256sum current-profile-stats.svg | cut -d' ' -f1)
+          changed=0
+          if [ "$before" != "$after" ]; then
+            jq -n --arg message "Update downloads chart" --arg content "$(base64 -w0 current-chart.svg)" --arg sha "$sha" --arg branch main '{message: $message, content: $content, sha: $sha, branch: $branch}' > payload.json
+            curl -fsSL -X PUT -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" -H "Content-Type: application/json" -d @payload.json "${api}/assets/downloads-chart.svg" > /dev/null
+            echo "Chart updated and committed."
+            changed=1
           fi
-          jq -n --arg message "Update downloads chart" --arg content "$(base64 -w0 current-chart.svg)" --arg sha "$sha" --arg branch main '{message: $message, content: $content, sha: $sha, branch: $branch}' > payload.json
-          curl -fsSL -X PUT -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" -H "Content-Type: application/json" -d @payload.json "${api}/assets/downloads-chart.svg" > /dev/null
-          echo "Chart updated and committed."
+          if [ "$before2" != "$after2" ]; then
+            jq -n --arg message "Update profile stats card" --arg content "$(base64 -w0 current-profile-stats.svg)" --arg sha "$sha2" --arg branch main '{message: $message, content: $content, sha: $sha, branch: $branch}' > payload.json
+            curl -fsSL -X PUT -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" -H "Content-Type: application/json" -d @payload.json "${api}/assets/profile-stats.svg" > /dev/null
+            echo "Profile stats card updated and committed."
+            changed=1
+          fi
+          if [ "$changed" = "0" ]; then
+            echo "Download numbers and profile stats unchanged. Nothing to commit."
+          fi
