@@ -21,8 +21,7 @@ jobs:
           curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/.github/downloads-chart.mjs" -o downloads-chart.mjs
           meta=$(curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "${api}/assets/downloads-chart.svg?ref=main")
           sha=$(printf '%s' "$meta" | jq -r .sha)
-          printf '%s' "$meta" | jq -r .content | tr -d '
-' | base64 -d > current-chart.svg
+          printf '%s' "$meta" | jq -r .content | base64 -d > current-chart.svg
           before=$(sha256sum current-chart.svg | cut -d' ' -f1)
           node downloads-chart.mjs current-chart.svg
           after=$(sha256sum current-chart.svg | cut -d' ' -f1)
