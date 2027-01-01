@@ -24,6 +24,14 @@
 </p>
 
 <p align="center">
+  <img src="https://raw.githubusercontent.com/NxusHud/Nexus/main/assets/hero-clip.gif" alt="Nexus Demo v1.9.8 hero clip: crosshair editor, click sound and live overlay" width="760">
+</p>
+
+<p align="center">
+  <sub><strong>Nexus Demo v1.9.8</strong> — crosshair editor, click sound and live click-through overlay in 14 seconds · silent · <a href="https://github.com/NxusHud/Nexus/blob/main/assets/hero-clip.mp4">MP4</a></sub>
+</p>
+
+<p align="center">
   <img src="https://raw.githubusercontent.com/NxusHud/Nexus/main/assets/downloads-chart.svg" alt="Nexus demo downloads chart" width="760">
 </p>
 
