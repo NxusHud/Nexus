@@ -271,6 +271,19 @@ function stripUpdatedDate(svg) {
   return svg.replace(/(<text[^>]*class="footer"[^>]*>Updated )[^<]*(<\/text>)/, '$1$2');
 }
 
+/** Schreibt die SVG nur neu, wenn sich die Zahlen oder die Karte geändert haben. Ist nur das
+ * "Updated"-Datum anders, bleibt die alte Datei stehen – so entsteht kein leerer Commit. */
+function writeChartIfChanged(outPath, svg) {
+  let output = svg;
+  if (existsSync(outPath)) {
+    const previous = readFileSync(outPath, 'utf8');
+    if (stripUpdatedDate(previous) === stripUpdatedDate(svg)) output = previous;
+  }
+  if (!existsSync(dirname(outPath))) mkdirSync(dirname(outPath), { recursive: true });
+  writeFileSync(outPath, output, 'utf8');
+  return output;
+}
+
 /** Holt die Zahlen, zeichnet die Karte und schreibt sie nach GITHUB_NxusHud/downloads-chart.svg. */
 export async function generateDownloadsChart(options = {}) {
   const root = options.root ?? process.cwd();
@@ -279,28 +292,113 @@ export async function generateDownloadsChart(options = {}) {
   const points = buildDownloadPoints(releases);
   const svg = renderDownloadsChart(points, options);
   const outPath = options.outPath ?? join(root, 'GITHUB_NxusHud', 'downloads-chart.svg');
-  // Nur neu schreiben, wenn sich die Zahlen oder die Karte geändert haben. Ist nur das
-  // "Updated"-Datum anders, bleibt die alte Datei stehen – so entsteht kein leerer Commit.
-  let output = svg;
-  if (existsSync(outPath)) {
-    const previous = readFileSync(outPath, 'utf8');
-    if (stripUpdatedDate(previous) === stripUpdatedDate(svg)) output = previous;
-  }
-  if (!existsSync(dirname(outPath))) mkdirSync(dirname(outPath), { recursive: true });
-  writeFileSync(outPath, output, 'utf8');
+  const output = writeChartIfChanged(outPath, svg);
   return { svg: output, path: outPath, points, total: points.reduce((sum, point) => sum + point.downloads, 0) };
+}
+
+/** Holt die Profilzahlen (öffentliche Repos, Sterne, Downloads, Releases) von GitHub. */
+export async function fetchProfileStats(options = {}) {
+  const origin = options.apiOrigin ?? DEFAULT_API;
+  const owner = options.owner ?? OWNER;
+  const token = options.token ?? githubToken();
+  const headers = { Accept: 'application/vnd.github+json', 'User-Agent': 'nexus-downloads-chart' };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const getJson = async (url) => {
+    const response = await fetch(url, { headers });
+    if (!response.ok) throw new Error(`GitHub API ${response.status} für ${url}`);
+    return response.json();
+  };
+  const [repos, releases] = await Promise.all([
+    getJson(`${origin}/users/${encodeURIComponent(owner)}/repos?per_page=100`),
+    options.releases
+      ? Promise.resolve(options.releases)
+      : fetchReleases({ apiBase: `${origin}/repos/${owner}/${options.repo ?? REPO}`, token }),
+  ]);
+  const points = buildDownloadPoints(releases);
+  return {
+    repos: repos.length,
+    stars: repos.reduce((sum, repo) => sum + (repo.stargazers_count ?? 0), 0),
+    downloads: points.reduce((sum, point) => sum + point.downloads, 0),
+    releases: points.length,
+  };
+}
+
+/** Zeichnet die monochrome NxusHud-Statistikkarte für das Profil-README (800×240). */
+export function renderProfileStatsCard(stats, options = {}) {
+  const W = 800;
+  const H = 240;
+  const updated = options.updated ?? new Date();
+  const updatedLabel = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(updated);
+  const cells = [
+    { label: 'PUBLIC REPOS', value: formatNumber(stats.repos) },
+    { label: 'TOTAL STARS', value: formatNumber(stats.stars) },
+    { label: 'DEMO DOWNLOADS', value: formatNumber(stats.downloads) },
+    { label: 'RELEASES', value: formatNumber(stats.releases) },
+  ];
+  const columnWidth = 180;
+  const statsRow = cells
+    .map((cell, index) => {
+      const x = 40 + index * columnWidth;
+      const separator = index > 0 ? `<line x1="${x - 20}" y1="138" x2="${x - 20}" y2="200" stroke="#1F1F24" stroke-width="1"/>` : '';
+      return `${separator}<text x="${x}" y="156" class="stat-label">${escapeXml(cell.label)}</text><text x="${x}" y="192" class="stat-value">${escapeXml(cell.value)}</text>`;
+    })
+    .join('\n  ');
+  const aria = `NxusHud GitHub stats: ${stats.repos} public repos, ${stats.stars} stars, ${stats.downloads} Nexus demo downloads, ${stats.releases} releases.`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeXml(aria)}">
+  <defs>
+    <radialGradient id="profile-glow" cx="0.5" cy="0" r="0.9">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .kicker { font-size: 11px; font-weight: 600; letter-spacing: 2.4px; fill: #71717A; }
+      .title { font-size: 25px; font-weight: 700; letter-spacing: -0.2px; fill: #FAFAFA; }
+      .subtitle { font-size: 12px; fill: #A1A1AA; }
+      .stat-label { font-size: 10px; font-weight: 600; letter-spacing: 1.2px; fill: #71717A; }
+      .stat-value { font-size: 30px; font-weight: 700; letter-spacing: -0.5px; fill: #FAFAFA; }
+      .footer { font-size: 10.5px; fill: #52525B; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="16" fill="#09090B" stroke="#27272A"/>
+  <rect x="1" y="1" width="${W - 2}" height="110" rx="15" fill="url(#profile-glow)"/>
+  <text x="40" y="42" class="kicker">NXUSHUD</text>
+  <text x="40" y="76" class="title">GitHub Stats</text>
+  <text x="40" y="98" class="subtitle">Windows tooling · closed-source releases</text>
+  <line x1="40" y1="118" x2="760" y2="118" stroke="#1F1F24" stroke-width="1"/>
+  ${statsRow}
+  <text x="40" y="224" class="footer">github.com/NxusHud</text>
+  <text x="760" y="224" text-anchor="end" class="footer">Updated ${escapeXml(updatedLabel)}</text>
+</svg>
+`;
+}
+
+/** Holt die Profilzahlen, zeichnet die Karte und schreibt sie nach GITHUB_NxusHud/profile-stats.svg. */
+export async function generateProfileStatsCard(options = {}) {
+  const root = options.root ?? process.cwd();
+  const stats = options.stats ?? (await fetchProfileStats(options));
+  const svg = renderProfileStatsCard(stats, options);
+  const outPath = options.outPath ?? join(root, 'GITHUB_NxusHud', 'profile-stats.svg');
+  const output = writeChartIfChanged(outPath, svg);
+  return { svg: output, path: outPath, stats };
 }
 
 const isCli = Boolean(process.argv[1]) && /downloads-chart\.mjs$/i.test(process.argv[1]);
 if (isCli) {
   const outArg = process.argv[2];
-  generateDownloadsChart(outArg ? { outPath: outArg } : {})
-    .then((result) => {
-      const summary = result.points.map((point) => `v${point.version}: ${point.downloads}`).join(', ');
-      console.log(`[downloads-chart] ${result.path} geschrieben – ${result.total} Downloads (${summary || 'keine Releases'}).`);
-    })
-    .catch((error) => {
-      console.error(`[downloads-chart] Fehlgeschlagen: ${error instanceof Error ? error.message : String(error)}`);
-      process.exitCode = 1;
-    });
+  const profileArg = process.argv[3];
+  const run = async () => {
+    const result = await generateDownloadsChart(outArg ? { outPath: outArg } : {});
+    const summary = result.points.map((point) => `v${point.version}: ${point.downloads}`).join(', ');
+    console.log(`[downloads-chart] ${result.path} geschrieben – ${result.total} Downloads (${summary || 'keine Releases'}).`);
+    // Ohne Argumente (lokaler Lauf) wird auch die Profilkarte erzeugt; im Workflow stehen beide Pfade.
+    if (profileArg || !outArg) {
+      const card = await generateProfileStatsCard(profileArg ? { outPath: profileArg } : {});
+      console.log(`[downloads-chart] ${card.path} geschrieben – ${card.stats.repos} Repos, ${card.stats.stars} Sterne, ${card.stats.downloads} Downloads, ${card.stats.releases} Releases.`);
+    }
+  };
+  run().catch((error) => {
+    console.error(`[downloads-chart] Fehlgeschlagen: ${error instanceof Error ? error.message : String(error)}`);
+    process.exitCode = 1;
+  });
 }
