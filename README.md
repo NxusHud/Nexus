@@ -16,6 +16,10 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/github/downloads/NxusHud/Nexus/latest/Nexus-Demo-Setup-1.9.8.exe?displayAssetName=false&style=flat-square&label=Downloads&labelColor=09090B&color=27272A" alt="Nexus Demo installer downloads">
+</p>
+
+<p align="center">
   <sub><a href="#install">Install</a> · <a href="#update">Update</a> · <a href="#verify-the-download">Verify SHA-256</a> · <a href="https://github.com/NxusHud/Nexus/releases/tag/v1.9.8">Release notes</a> · <a href="#license">License</a></sub>
 </p>
 
