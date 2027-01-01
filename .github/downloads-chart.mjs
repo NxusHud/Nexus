@@ -246,6 +246,11 @@ export function renderDownloadsChart(points, options = {}) {
 `;
 }
 
+/** Entfernt nur das "Updated <Datum>"-Datum aus der SVG, um zwei Stände inhaltlich zu vergleichen. */
+function stripUpdatedDate(svg) {
+  return svg.replace(/(<text[^>]*class="footer"[^>]*>Updated )[^<]*(<\/text>)/, '$1$2');
+}
+
 /** Holt die Zahlen, zeichnet die Karte und schreibt sie nach GITHUB_NxusHud/downloads-chart.svg. */
 export async function generateDownloadsChart(options = {}) {
   const root = options.root ?? process.cwd();
@@ -254,9 +259,16 @@ export async function generateDownloadsChart(options = {}) {
   const points = buildDownloadPoints(releases);
   const svg = renderDownloadsChart(points, options);
   const outPath = options.outPath ?? join(root, 'GITHUB_NxusHud', 'downloads-chart.svg');
+  // Nur neu schreiben, wenn sich die Zahlen oder die Karte geändert haben. Ist nur das
+  // "Updated"-Datum anders, bleibt die alte Datei stehen – so entsteht kein leerer Commit.
+  let output = svg;
+  if (existsSync(outPath)) {
+    const previous = readFileSync(outPath, 'utf8');
+    if (stripUpdatedDate(previous) === stripUpdatedDate(svg)) output = previous;
+  }
   if (!existsSync(dirname(outPath))) mkdirSync(dirname(outPath), { recursive: true });
-  writeFileSync(outPath, svg, 'utf8');
-  return { svg, path: outPath, points, total: points.reduce((sum, point) => sum + point.downloads, 0) };
+  writeFileSync(outPath, output, 'utf8');
+  return { svg: output, path: outPath, points, total: points.reduce((sum, point) => sum + point.downloads, 0) };
 }
 
 const isCli = Boolean(process.argv[1]) && /downloads-chart\.mjs$/i.test(process.argv[1]);
