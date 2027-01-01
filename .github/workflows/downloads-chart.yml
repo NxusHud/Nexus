@@ -12,20 +12,24 @@ jobs:
   chart:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Draw chart
+      - name: Update chart via GitHub API
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node .github/downloads-chart.mjs assets/downloads-chart.svg
-      - name: Commit chart if changed
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/downloads-chart.svg
-          if git diff --cached --quiet; then
-            echo "Chart is unchanged."
-          else
-            git commit -m "Update downloads chart"
-            git push
+          set -euo pipefail
+          api="https://api.github.com/repos/${GITHUB_REPOSITORY}/contents"
+          curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/.github/downloads-chart.mjs" -o downloads-chart.mjs
+          meta=$(curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" "${api}/assets/downloads-chart.svg?ref=main")
+          sha=$(printf '%s' "$meta" | jq -r .sha)
+          printf '%s' "$meta" | jq -r .content | tr -d '
+' | base64 -d > current-chart.svg
+          before=$(sha256sum current-chart.svg | cut -d' ' -f1)
+          node downloads-chart.mjs current-chart.svg
+          after=$(sha256sum current-chart.svg | cut -d' ' -f1)
+          if [ "$before" = "$after" ]; then
+            echo "Download numbers unchanged. Nothing to commit."
+            exit 0
           fi
+          jq -n --arg message "Update downloads chart" --arg content "$(base64 -w0 current-chart.svg)" --arg sha "$sha" --arg branch main '{message: $message, content: $content, sha: $sha, branch: $branch}' > payload.json
+          curl -fsSL -X PUT -H "Authorization: Bearer ${GH_TOKEN}" -H "Accept: application/vnd.github+json" -H "Content-Type: application/json" -d @payload.json "${api}/assets/downloads-chart.svg" > /dev/null
+          echo "Chart updated and committed."
