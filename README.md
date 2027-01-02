@@ -10,13 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/NxusHud/Nexus/releases/download/v1.9.8/Nexus-Demo-Setup-1.9.8.exe">
-    <img src="https://img.shields.io/badge/DOWNLOAD-Nexus_Demo_v1.9.8-27272A?style=for-the-badge&labelColor=09090B" alt="Download Nexus Demo v1.9.8 — Nexus-Demo-Setup-1.9.8.exe">
-  </a>
+  <a href="https://github.com/NxusHud/Nexus/releases/download/v1.9.8/Nexus-Demo-Setup-1.9.8.exe"><img src="https://img.shields.io/badge/DOWNLOAD-Nexus_Demo_v1.9.8-27272A?style=for-the-badge&labelColor=09090B" alt="Download Nexus Demo v1.9.8 — Nexus-Demo-Setup-1.9.8.exe"></a>
   &nbsp;
-  <a href="https://github.com/NxusHud/Nexus/releases/download/v1.9.8/SHA256SUMS.txt">
-    <img src="https://img.shields.io/badge/CHECKSUM-SHA256SUMS.txt-27272A?style=for-the-badge&labelColor=09090B" alt="Download SHA256SUMS.txt">
-  </a>
+  <a href="https://github.com/NxusHud/Nexus/releases/download/v1.9.8/SHA256SUMS.txt"><img src="https://img.shields.io/badge/CHECKSUM-SHA256SUMS.txt-27272A?style=for-the-badge&labelColor=09090B" alt="Download SHA256SUMS.txt"></a>
 </p>
 
 <p align="center">
