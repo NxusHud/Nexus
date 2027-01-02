@@ -71,6 +71,16 @@
       <sub><strong>Display Visuals</strong> — screen profiles for games and desktop: brightness, contrast, saturation, gamma and color temperature, through official Windows interfaces. Anti-cheat safe.</sub>
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="https://raw.githubusercontent.com/NxusHud/Nexus/main/assets/screenshot-live-wallpaper.png" alt="Nexus Live Wallpaper with the animated Aurora canvas scene on the desktop layer" width="100%"><br>
+      <sub><strong>Live Wallpaper</strong> — videos, images and animated canvas scenes behind your desktop icons, with Smart Pause, rotation and per-monitor setups.</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="https://raw.githubusercontent.com/NxusHud/Nexus/main/assets/screenshot-game-mode.png" alt="Nexus Game Mode in Settings with profiles for CS2 and Valorant" width="100%"><br>
+      <sub><strong>Game Mode</strong> — a profile for each game switches crosshair, visuals, wallpaper and click sound automatically in fullscreen.</sub>
+    </td>
+  </tr>
 </table>
 
 ## Highlights
@@ -107,6 +117,8 @@ Spotify is not a Demo lock. It is removed from the UI in all builds (Demo, Publi
 1. Download **[Nexus-Demo-Setup-1.9.8.exe](https://github.com/NxusHud/Nexus/releases/download/v1.9.8/Nexus-Demo-Setup-1.9.8.exe)**.
 2. Verify the SHA-256 checksum (recommended — see below).
 3. Run the installer and launch Nexus.
+
+**Requirements:** Windows 10/11 (x64) · no account · no extra runtime.
 
 **Release:** [Nexus Demo v1.9.8](https://github.com/NxusHud/Nexus/releases/tag/v1.9.8) · **Checksums:** [SHA256SUMS.txt](https://github.com/NxusHud/Nexus/releases/download/v1.9.8/SHA256SUMS.txt)
 
@@ -152,6 +164,12 @@ If you want to be sure, verify the installer's SHA-256 checksum first (see [Veri
 **Does Nexus update itself?** Yes. Nexus downloads new versions in the background and shows a **Restart now** button. If that does not work, run the new installer over your current install — your settings, crosshairs and profiles stay.
 
 **Windows shows a warning. Is it safe?** Nexus is not code-signed yet, so SmartScreen may warn on first launch. Compare the SHA-256 checksum with the value on this page (see [Verify the download](#verify-the-download)) to be sure you run the official installer.
+
+**Does Nexus run on macOS or Linux?** No. Nexus is built for Windows 10/11 (x64) only.
+
+**Does Nexus need an internet connection?** No for crosshairs, Click Sound, Display Visuals, wallpapers and Game Mode. Free Games & Deals, YouTube Music and automatic updates need internet.
+
+**How do I uninstall Nexus?** Open Windows Settings → Apps → Installed apps, select **Nexus Demo** and choose Uninstall. Your settings and library stay on your PC, so a new install picks them up again.
 
 **What is the difference between v1.9.8 and 1.9.8?** v1.9.8 is the GitHub release tag. 1.9.8 is the app version shown in the installer and in the app.
 
