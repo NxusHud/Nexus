@@ -8,6 +8,12 @@ Minimal, monochrome Windows HUD and gaming utility by nxushud. The public Demo b
 
 > **Version note:** v1.9.8 is the GitHub release tag. 1.9.8 is the app version shown in the installer and in the app.
 
+## See it in action
+
+![Nexus Demo v1.9.8 hero clip: crosshair editor, click sound and live overlay](https://raw.githubusercontent.com/NxusHud/Nexus/main/assets/hero-clip.gif)
+
+Crosshair editor, click sound and live click-through overlay in 14 seconds. The clip is silent (no audio track); Click Sound plays in the app. [Watch the MP4](https://github.com/NxusHud/Nexus/blob/main/assets/hero-clip.mp4).
+
 ## What's new in 1.9.8
 
 - **Automatic backup restore** — After a backup import, Nexus keeps the previous database as a `.bak` file. You can restore that file in Settings, in full or with selected areas.
