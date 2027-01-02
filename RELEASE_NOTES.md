@@ -33,7 +33,19 @@ Crosshair editor, click sound and live click-through overlay in 14 seconds. The 
 
 ## Download
 
-Download `Nexus-Demo-Setup-1.9.8.exe` from the Assets section and run the installer. The SHA-256 checksum is in `SHA256SUMS.txt`.
+**Requires:** Windows 10/11 (x64) · no account · no extra runtime.
+
+1. Download `Nexus-Demo-Setup-1.9.8.exe` from the Assets section.
+2. Verify the SHA-256: run `Get-FileHash .\Nexus-Demo-Setup-1.9.8.exe` in PowerShell and compare the output with the value below or with `SHA256SUMS.txt`.
+3. Run the installer and launch Nexus.
+
+**SHA-256 of `Nexus-Demo-Setup-1.9.8.exe`:**
+
+```text
+7c77e91601d070e1aea5a81595166dfde5ea248ad2660d1df77746b86ef3d2bf
+```
+
+**Which file do I need?** Only `Nexus-Demo-Setup-1.9.8.exe`. `SHA256SUMS.txt` holds the checksum. `latest.yml` and `.blockmap` are for the built-in auto-updater — you do not need to download or open them. A one-line PowerShell download-and-check is in the [README](https://github.com/NxusHud/Nexus#verify-the-download).
 
 ## Demo limits
 
@@ -45,9 +57,20 @@ Download `Nexus-Demo-Setup-1.9.8.exe` from the Assets section and run the instal
 
 Spotify is not a Demo lock. It is removed from the UI in all builds (Demo, Publish and Admin) right now. The code stays in the project.
 
+## Safety & privacy
+
+- **No account, no analytics.** Nexus has no login and no usage tracking of its own. The performance readout stays on your PC.
+- **No hooks, no injection.** The crosshair is a click-through overlay, Display Visuals uses official Windows color interfaces, and Click Sound only listens to your mouse buttons.
+- **Network:** Nexus contacts GitHub for updates, GamerPower and CheapShark for Free Games & Deals (Publish builds), and loads YouTube Music in the Music tab. Everything else works offline.
+- **Your data stays local.** Settings, crosshairs, wallpapers and backups stay on your PC and are never uploaded by Nexus.
+
 ## Known note
 
 Nexus is not code-signed yet. Windows SmartScreen may show a warning on first launch — choose **More info → Run anyway** to continue.
+
+## Feedback & Publish
+
+Found a bug, a missing feature or want Publish? [Open an issue](https://github.com/NxusHud/Nexus/issues) or [message us on TikTok](https://www.tiktok.com/@nxushud). Publish is not public yet; every request helps us decide when and how it ships.
 
 ---
 
