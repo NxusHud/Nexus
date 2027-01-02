@@ -67,8 +67,8 @@
       <sub><strong>Click Sound</strong> — Pew, Click, Peaceful, Balloon, Good, Pew-Pew and Zombie sounds, weapon profiles and Hold-to-Repeat.</sub>
     </td>
     <td width="50%" align="center">
-      <img src="https://raw.githubusercontent.com/NxusHud/Nexus/main/assets/screenshot-deals.png" alt="Nexus Free Games & Deals locked module in the Demo" width="100%"><br>
-      <sub><strong>Free Games &amp; Deals</strong> — live giveaways and current deals from Steam, Epic Games, GOG and more (this is the locked Demo module; offers load in Publish).</sub>
+      <img src="https://raw.githubusercontent.com/NxusHud/Nexus/main/assets/screenshot-display-visuals.png" alt="Nexus Display Visuals with color profiles like CS2 - Clarity and fine tuning sliders" width="100%"><br>
+      <sub><strong>Display Visuals</strong> — screen profiles for games and desktop: brightness, contrast, saturation, gamma and color temperature, through official Windows interfaces. Anti-cheat safe.</sub>
     </td>
   </tr>
 </table>
@@ -95,6 +95,8 @@
 | Music-Customizer (music background, Nexus logo) | Locked | Included |
 | YouTube Music and the mini-player | Included | Included |
 | Display visuals, live wallpapers, Game Mode | Included | Included |
+
+**Publish is not public yet.** There is no public Publish download or price right now. The Demo on this page is the only official download.
 
 Spotify is not a Demo lock. It is removed from the UI in all builds (Demo, Publish and Admin) right now. The code stays in the project.
 
@@ -142,6 +144,8 @@ If you want to be sure, verify the installer's SHA-256 checksum first (see [Veri
 ## FAQ
 
 **Is Nexus free?** The Demo is free for personal, non-commercial use. Publish is the full version with all Demo locks removed. See the [License](#license).
+
+**How do I get Publish?** Publish is not public yet. There is no public Publish download or price right now. The Demo on this page is the only official download.
 
 **Does Nexus touch my game or anti-cheat?** No hooks and no injection. The crosshair is a transparent overlay above your windows and ignores mouse clicks. Display tuning uses the Windows Magnification API, with a gamma fallback. Click Sound only listens to your mouse buttons.
 
