@@ -36,7 +36,7 @@
 </p>
 
 <p align="center">
-  <sub><a href="#whats-new-in-v198">What's new</a> · <a href="#showcase">Showcase</a> · <a href="#install">Install</a> · <a href="#update">Update</a> · <a href="#verify-the-download">Verify SHA-256</a> · <a href="#faq">FAQ</a> · <a href="https://github.com/NxusHud/Nexus/releases/tag/v1.9.8">Release notes</a> · <a href="https://www.tiktok.com/@nxushud">TikTok</a> · <a href="#license">License</a></sub>
+  <sub><a href="#whats-new-in-v198">What's new</a> · <a href="#showcase">Showcase</a> · <a href="#install">Install</a> · <a href="#update">Update</a> · <a href="#verify-the-download">Verify SHA-256</a> · <a href="#faq">FAQ</a> · <a href="#feedback--publish">Feedback</a> · <a href="https://github.com/NxusHud/Nexus/releases/tag/v1.9.8">Release notes</a> · <a href="https://www.tiktok.com/@nxushud">TikTok</a> · <a href="#license">License</a></sub>
 </p>
 
 ---
@@ -132,6 +132,16 @@ If you update from an older version that still shows the installer windows, clic
 
 ### Verify the download
 
+**Fast check (PowerShell):** paste this one line. It downloads the installer into your Downloads folder, checks its SHA-256 and prints `OK` or `FAIL`:
+
+```powershell
+$d="$env:USERPROFILE\Downloads\Nexus-Demo-Setup-1.9.8.exe"; Invoke-WebRequest -UseBasicParsing "https://github.com/NxusHud/Nexus/releases/download/v1.9.8/Nexus-Demo-Setup-1.9.8.exe" -OutFile $d; if ((Get-FileHash $d).Hash -eq "7c77e91601d070e1aea5a81595166dfde5ea248ad2660d1df77746b86ef3d2bf") { "OK - checksum matches. Run $d to install." } else { "FAIL - checksum does not match. Do not run this file." }
+```
+
+Only run the installer when the check prints `OK`.
+
+**Manual check (for any downloaded file):**
+
 1. Open **PowerShell** (press `Win + X` and choose **Terminal** or **Windows PowerShell**).
 2. Type `Get-FileHash` and press **Enter**. SHA-256 is the default, so you do not need any extra options.
 3. At `Path[0]:`, drag the downloaded installer (`Nexus-Demo-Setup-1.9.8.exe`) from your Downloads folder into the PowerShell window. You can also paste its full path, for example `C:\Users\<you>\Downloads\Nexus-Demo-Setup-1.9.8.exe`. Then press **Enter**.
@@ -153,11 +163,19 @@ Nexus is not code-signed yet. On first launch, Windows SmartScreen may show a wa
 
 If you want to be sure, verify the installer's SHA-256 checksum first (see [Verify the download](#verify-the-download)).
 
+## Safety & privacy
+
+- **No account, no analytics.** Nexus has no login and no usage tracking. The CPU, RAM and GPU readout in the title bar is computed on your PC and stays there.
+- **No hooks, no injection.** The crosshair is a transparent click-through overlay above your windows. Display tuning uses the official Windows Magnification API, with a gamma fallback. Click Sound only listens to your mouse buttons.
+- **Network:** Nexus itself contacts GitHub to check for and download updates. Free Games & Deals (Publish builds) loads offers from GamerPower and CheapShark. The Music tab opens YouTube Music, which is a Google page and follows Google's own rules.
+- **Your data stays local.** Settings, crosshairs, wallpapers, clips and backups are stored on your PC and never uploaded by Nexus.
+- **Unsigned and closed source.** The installer is not code-signed yet and the code is not public. That is why the SHA-256 check matters: it proves the file is the exact one released here. You can also scan the installer yourself before running it.
+
 ## FAQ
 
 **Is Nexus free?** The Demo is free for personal, non-commercial use. Publish is the full version with all Demo locks removed. See the [License](#license).
 
-**How do I get Publish?** Publish is not public yet. There is no public Publish download or price right now. The Demo on this page is the only official download.
+**How do I get Publish?** Publish is not public yet. There is no public Publish download or price right now. The Demo on this page is the only official download. Want Publish? [Open an issue](https://github.com/NxusHud/Nexus/issues) and tell us.
 
 **Does Nexus touch my game or anti-cheat?** No hooks and no injection. The crosshair is a transparent overlay above your windows and ignores mouse clicks. Display tuning uses the Windows Magnification API, with a gamma fallback. Click Sound only listens to your mouse buttons.
 
@@ -172,6 +190,10 @@ If you want to be sure, verify the installer's SHA-256 checksum first (see [Veri
 **How do I uninstall Nexus?** Open Windows Settings → Apps → Installed apps, select **Nexus Demo** and choose Uninstall. Your settings and library stay on your PC, so a new install picks them up again.
 
 **What is the difference between v1.9.8 and 1.9.8?** v1.9.8 is the GitHub release tag. 1.9.8 is the app version shown in the installer and in the app.
+
+## Feedback & Publish
+
+Found a bug, a missing feature or want Publish? [Open an issue](https://github.com/NxusHud/Nexus/issues) or [message us on TikTok](https://www.tiktok.com/@nxushud). Publish is not public yet; every request helps us decide when and how it ships.
 
 ## License
 
